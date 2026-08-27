@@ -38,7 +38,7 @@
             color: #34495E;
             margin-bottom: 6px;
         }
-        select {
+        select, input[type="text"], input[type="tel"] {
             width: 100%;
             padding: 12px;
             border-radius: 6px;
@@ -111,6 +111,16 @@
         <h1>Authorized Partner Network - Physical Consultations</h1>
         <p>Book an in-person clinical evaluation, manual therapy, or structural vector assessment at an authorized Fasciamax Shatvayu Partner Network clinic.</p>
         
+        <div class="form-group">
+            <label for="patientName">Patient Full Name:</label>
+            <input type="text" id="patientName" placeholder="Enter your full name">
+        </div>
+
+        <div class="form-group">
+            <label for="patientPhone">Phone / WhatsApp Number:</label>
+            <input type="tel" id="patientPhone" placeholder="Enter your 10-digit mobile number">
+        </div>
+
         <div class="form-group">
             <label for="stateSelect">1. Select State:</label>
             <select id="stateSelect" onchange="onStateChange()">
@@ -268,12 +278,29 @@
 
         // Firestore Integration on Button Click
         async function bookAndLogToFirestore() {
+            const patientName = document.getElementById('patientName').value.trim();
+            const patientPhone = document.getElementById('patientPhone').value.trim();
+
+            if (!patientName) {
+                alert("Please enter the patient's full name.");
+                document.getElementById('patientName').focus();
+                return;
+            }
+
+            if (!patientPhone) {
+                alert("Please enter the contact phone number.");
+                document.getElementById('patientPhone').focus();
+                return;
+            }
+
             if (!selectedClinicData) return;
 
             const bookingPayload = {
+                patientName: patientName,
+                patientPhone: patientPhone,
                 clinicName: selectedClinicData.name,
                 address: selectedClinicData.address,
-                phone: selectedClinicData.phone,
+                clinicPhone: selectedClinicData.phone,
                 bookingType: "Physical In-Person Consultation",
                 timestamp: firebase.firestore.FieldValue.serverTimestamp()
             };
@@ -286,8 +313,8 @@
                 console.error("Error writing booking to Firestore: ", error);
             }
 
-            // Open WhatsApp link after logging
-            const message = encodeURIComponent(`Hi, I would like to book a physical consultation at ${selectedClinicData.name}, ${selectedClinicData.address}.`);
+            // Open WhatsApp link after logging with patient details included
+            const message = encodeURIComponent(`Hi, my name is ${patientName} (${patientPhone}). I would like to book a physical consultation at ${selectedClinicData.name}, ${selectedClinicData.address}.`);
             const whatsappUrl = `https://wa.me/${selectedClinicData.phone}?text=${message}`;
             window.open(whatsappUrl, '_blank');
         }

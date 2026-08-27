@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Authorized Partner Network - Physical Consultations</title>
+    <title>Authorized Partner Network - Physical Consultations & Management</title>
     <style>
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -38,7 +38,7 @@
             color: #34495E;
             margin-bottom: 6px;
         }
-        select, input[type="text"], input[type="tel"] {
+        select, input[type="text"], input[type="tel"], input[type="date"] {
             width: 100%;
             padding: 12px;
             border-radius: 6px;
@@ -71,6 +71,48 @@
             box-sizing: border-box;
         }
         .btn:hover { background: #22bf5b; }
+        .btn-secondary {
+            background: #1A5276;
+            margin-top: 10px;
+        }
+        .btn-secondary:hover { background: #2980B9; }
+        .btn-danger {
+            background: #C0392B;
+            margin-top: 10px;
+        }
+        .btn-danger:hover { background: #A93226; }
+
+        .tabs {
+            display: flex;
+            margin-bottom: 25px;
+            border-bottom: 2px solid #E5E7EB;
+        }
+        .tab-btn {
+            flex: 1;
+            padding: 12px;
+            background: none;
+            border: none;
+            font-size: 15px;
+            font-weight: bold;
+            color: #7F8C8D;
+            cursor: pointer;
+            text-align: center;
+        }
+        .tab-btn.active {
+            color: #1A5276;
+            border-bottom: 3px solid #1A5276;
+            margin-bottom: -2px;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        .booking-card-item {
+            background: #F8F9FA;
+            border: 1px solid #E5E7EB;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
 
         /* Floating Home Button */
         .back-to-home {
@@ -108,52 +150,113 @@
     </a>
 
     <div class="card">
-        <h1>Authorized Partner Network - Physical Consultations</h1>
-        <p>Book an in-person clinical evaluation, manual therapy, or structural vector assessment at an authorized Fasciamax Shatvayu Partner Network clinic.</p>
+        <h1>Authorized Partner Network</h1>
         
-        <div class="form-group">
-            <label for="patientName">Patient Full Name:</label>
-            <input type="text" id="patientName" placeholder="Enter your full name">
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('book')">Book Consultation</button>
+            <button class="tab-btn" onclick="switchTab('manage')">Manage Booking</button>
         </div>
 
-        <div class="form-group">
-            <label for="patientPhone">Phone / WhatsApp Number:</label>
-            <input type="tel" id="patientPhone" placeholder="Enter your 10-digit mobile number">
+        <div id="tabBook" class="tab-content active">
+            <p>Book an in-person clinical evaluation, manual therapy, or structural vector assessment at an authorized partner clinic.</p>
+            
+            <div class="form-group">
+                <label for="patientName">Patient Full Name:</label>
+                <input type="text" id="patientName" placeholder="Enter your full name">
+            </div>
+
+            <div class="form-group">
+                <label for="patientPhone">Phone / WhatsApp Number:</label>
+                <input type="tel" id="patientPhone" placeholder="Enter your 10-digit mobile number">
+            </div>
+
+            <div class="form-group">
+                <label for="bookingDate">Preferred Date:</label>
+                <input type="date" id="bookingDate">
+            </div>
+
+            <div class="form-group">
+                <label for="bookingTimeSlot">Preferred Time Slot:</label>
+                <select id="bookingTimeSlot">
+                    <option value="">-- Choose Time Slot --</option>
+                    <option value="09:00 AM - 10:30 AM">09:00 AM - 10:30 AM</option>
+                    <option value="10:30 AM - 12:00 PM">10:30 AM - 12:00 PM</option>
+                    <option value="12:00 PM - 01:30 PM">12:00 PM - 01:30 PM</option>
+                    <option value="02:30 PM - 04:00 PM">02:30 PM - 04:00 PM</option>
+                    <option value="04:00 PM - 05:30 PM">04:00 PM - 05:30 PM</option>
+                    <option value="05:30 PM - 07:00 PM">05:30 PM - 07:00 PM</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="stateSelect">1. Select State:</label>
+                <select id="stateSelect" onchange="onStateChange()">
+                    <option value="">-- Choose State --</option>
+                    <option value="Assam">Assam</option>
+                    <option value="Goa">Goa</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Manipur">Manipur</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="citySelect">2. Select City:</label>
+                <select id="citySelect" onchange="onCityChange()" disabled>
+                    <option value="">-- Choose State First --</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="clinicSelect">3. Select Center:</label>
+                <select id="clinicSelect" onchange="onClinicChange()" disabled>
+                    <option value="">-- Choose City First --</option>
+                </select>
+            </div>
+
+            <div class="clinic-info">
+                <h3 id="clinicNameDisplay" style="margin-top:0; color:#1A5276;">Please select your region above</h3>
+                <p id="clinicDescDisplay" style="margin-bottom:0;">📍 In-Person Center Consultation<br>🕒 Mon - Sat: 9:00 AM - 7:00 PM</p>
+            </div>
+
+            <button id="whatsappBookingBtn" class="btn" style="display: none;" onclick="bookAndLogToFirestore()">
+                💬 Book Physical Slot via WhatsApp
+            </button>
         </div>
 
+        <div id="tabManage" class="tab-content">
+            <p>Enter your phone number to lookup, reschedule, or cancel your existing physical consultation bookings.</p>
+            
+            <div class="form-group">
+                <label for="lookupPhone">Your Registered Phone Number:</label>
+                <input type="tel" id="lookupPhone" placeholder="Enter 10-digit phone number">
+            </div>
+
+            <button class="btn btn-secondary" onclick="lookupBookings()">🔍 Find My Bookings</button>
+
+            <div id="bookingsResultContainer" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <div id="rescheduleSection" style="display:none; margin-top:20px; background:#FDFEFE; border:1px solid #BDC3C7; padding:20px; border-radius:8px;">
+        <h3 style="color:#1A5276; margin-top:0;">Reschedule Booking</h3>
+        <input type="hidden" id="rescheduleDocId">
         <div class="form-group">
-            <label for="stateSelect">1. Select State:</label>
-            <select id="stateSelect" onchange="onStateChange()">
-                <option value="">-- Choose State --</option>
-                <option value="Assam">Assam</option>
-                <option value="Goa">Goa</option>
-                <option value="Karnataka">Karnataka</option>
-                <option value="Manipur">Manipur</option>
+            <label>New Date:</label>
+            <input type="date" id="newDate">
+        </div>
+        <div class="form-group">
+            <label>New Time Slot:</label>
+            <select id="newTimeSlot">
+                <option value="09:00 AM - 10:30 AM">09:00 AM - 10:30 AM</option>
+                <option value="10:30 AM - 12:00 PM">10:30 AM - 12:00 PM</option>
+                <option value="12:00 PM - 01:30 PM">12:00 PM - 01:30 PM</option>
+                <option value="02:30 PM - 04:00 PM">02:30 PM - 04:00 PM</option>
+                <option value="04:00 PM - 05:30 PM">04:00 PM - 05:30 PM</option>
+                <option value="05:30 PM - 07:00 PM">05:30 PM - 07:00 PM</option>
             </select>
         </div>
-
-        <div class="form-group">
-            <label for="citySelect">2. Select City:</label>
-            <select id="citySelect" onchange="onCityChange()" disabled>
-                <option value="">-- Choose State First --</option>
-            </select>
-        </div>
-
-        <div class="form-group">
-            <label for="clinicSelect">3. Select Center:</label>
-            <select id="clinicSelect" onchange="onClinicChange()" disabled>
-                <option value="">-- Choose City First --</option>
-            </select>
-        </div>
-
-        <div class="clinic-info">
-            <h3 id="clinicNameDisplay" style="margin-top:0; color:#1A5276;">Please select your region above</h3>
-            <p id="clinicDescDisplay" style="margin-bottom:0;">📍 In-Person Center Consultation<br>🕒 Mon - Sat: 9:00 AM - 7:00 PM</p>
-        </div>
-
-        <button id="whatsappBookingBtn" class="btn" style="display: none;" onclick="bookAndLogToFirestore()">
-            💬 Book Physical Slot via WhatsApp
-        </button>
+        <button class="btn" onclick="confirmReschedule()">Confirm Reschedule & Notify WhatsApp</button>
+        <button class="btn btn-danger" onclick="document.getElementById('rescheduleSection').style.display='none'">Cancel</button>
     </div>
 
     <script>
@@ -169,7 +272,7 @@
         firebase.initializeApp(firebaseConfig);
         const db = firebase.firestore();
 
-        // Master database of your partner network locations
+        // Master network data
         const networkData = {
             "Assam": {
                 "Guwahati": [
@@ -195,6 +298,20 @@
 
         let selectedClinicData = null;
 
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            document.getElementById('rescheduleSection').style.display = 'none';
+
+            if (tabName === 'book') {
+                document.querySelectorAll('.tab-btn')[0].classList.add('active');
+                document.getElementById('tabBook').classList.add('active');
+            } else {
+                document.querySelectorAll('.tab-btn')[1].classList.add('active');
+                document.getElementById('tabManage').classList.add('active');
+            }
+        }
+
         function onStateChange() {
             const stateSelect = document.getElementById('stateSelect');
             const citySelect = document.getElementById('citySelect');
@@ -202,7 +319,6 @@
             
             const selectedState = stateSelect.value;
 
-            // Reset dependent dropdowns
             citySelect.innerHTML = '<option value="">-- Choose City --</option>';
             clinicSelect.innerHTML = '<option value="">-- Choose City First --</option>';
             citySelect.disabled = true;
@@ -261,11 +377,8 @@
 
             selectedClinicData = networkData[selectedState][selectedCity][clinicIndex];
 
-            // Update UI card
             document.getElementById('clinicNameDisplay').innerText = selectedClinicData.name;
             document.getElementById('clinicDescDisplay').innerHTML = `📍 Location: ${selectedClinicData.address}<br>🕒 Mon - Sat: 9:00 AM - 7:00 PM`;
-
-            // Show WhatsApp button
             document.getElementById('whatsappBookingBtn').style.display = "block";
         }
 
@@ -276,47 +389,133 @@
             document.getElementById('whatsappBookingBtn').style.display = "none";
         }
 
-        // Firestore Integration on Button Click
+        // Create Booking & Save to Firestore
         async function bookAndLogToFirestore() {
             const patientName = document.getElementById('patientName').value.trim();
             const patientPhone = document.getElementById('patientPhone').value.trim();
+            const bookingDate = document.getElementById('bookingDate').value;
+            const bookingTimeSlot = document.getElementById('bookingTimeSlot').value;
 
-            if (!patientName) {
-                alert("Please enter the patient's full name.");
-                document.getElementById('patientName').focus();
-                return;
-            }
-
-            if (!patientPhone) {
-                alert("Please enter the contact phone number.");
-                document.getElementById('patientPhone').focus();
-                return;
-            }
-
+            if (!patientName) { alert("Please enter the patient's full name so we can properly prepare for your visit."); return; }
+            if (!patientPhone) { alert("Please provide your contact phone number so we can reach you if needed."); return; }
+            if (!bookingDate) { alert("Please select a preferred date for your consultation."); return; }
+            if (!bookingTimeSlot) { alert("Please choose a preferred time slot."); return; }
             if (!selectedClinicData) return;
 
             const bookingPayload = {
                 patientName: patientName,
                 patientPhone: patientPhone,
+                bookingDate: bookingDate,
+                bookingTimeSlot: bookingTimeSlot,
                 clinicName: selectedClinicData.name,
                 address: selectedClinicData.address,
                 clinicPhone: selectedClinicData.phone,
+                status: "Confirmed",
                 bookingType: "Physical In-Person Consultation",
                 timestamp: firebase.firestore.FieldValue.serverTimestamp()
             };
 
             try {
-                // Save booking/intent record to Firestore collection 'physical_bookings'
                 await db.collection("physical_bookings").add(bookingPayload);
-                console.log("Booking intent saved successfully to Firestore.");
             } catch (error) {
                 console.error("Error writing booking to Firestore: ", error);
             }
 
-            // Open WhatsApp link after logging with patient details included
-            const message = encodeURIComponent(`Hi, my name is ${patientName} (${patientPhone}). I would like to book a physical consultation at ${selectedClinicData.name}, ${selectedClinicData.address}.`);
-            const whatsappUrl = `https://wa.me/${selectedClinicData.phone}?text=${message}`;
-            window.open(whatsappUrl, '_blank');
+            const message = encodeURIComponent(`Hello team, warm greetings! My name is ${patientName} (${patientPhone}). I would kindly request a confirmation for my physical consultation at ${selectedClinicData.name} (${selectedClinicData.address}) scheduled for ${bookingDate} during the ${bookingTimeSlot} time slot. Thank you very much!`);
+            window.open(`https://wa.me/${selectedClinicData.phone}?text=${message}`, '_blank');
+        }
+
+        // Lookup Bookings by Phone
+        async function lookupBookings() {
+            const phone = document.getElementById('lookupPhone').value.trim();
+            const container = document.getElementById('bookingsResultContainer');
+            container.innerHTML = "Searching for your bookings...";
+
+            if (!phone) {
+                container.innerHTML = "<p style='color:#C0392B;'>Please enter your registered phone number to search.</p>";
+                return;
+            }
+
+            try {
+                const snapshot = await db.collection("physical_bookings")
+                    .where("patientPhone", "==", phone)
+                    .get();
+
+                if (snapshot.empty) {
+                    container.innerHTML = "<p style='color:#7F8C8D;'>We could not find any active bookings associated with this phone number. Please check the number or feel free to book a new session.</p>";
+                    return;
+                }
+
+                let html = "";
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    if (data.status === "Cancelled") return; // skip cancelled
+                    
+                    html += `
+                        <div class="booking-card-item">
+                            <strong>${data.clinicName}</strong><br>
+                            📍 ${data.address}<br>
+                            📅 Date: ${data.bookingDate || 'N/A'}<br>
+                            🕒 Time: ${data.bookingTimeSlot || 'N/A'}<br>
+                            Status: <span style="color:green; font-weight:bold;">${data.status}</span><br><br>
+                            <button class="btn btn-secondary" style="padding:6px 12px; font-size:13px; display:inline-block; width:auto; margin-right:8px;" onclick="openReschedule('${doc.id}', '${data.bookingDate}', '${data.bookingTimeSlot}')">Reschedule</button>
+                            <button class="btn btn-danger" style="padding:6px 12px; font-size:13px; display:inline-block; width:auto;" onclick="cancelBooking('${doc.id}', '${data.patientName}', '${data.patientPhone}', '${data.clinicName}', '${data.clinicPhone}')">Cancel</button>
+                        </div>
+                    `;
+                });
+
+                container.innerHTML = html === "" ? "<p style='color:#7F8C8D;'>No active bookings found.</p>" : html;
+            } catch (error) {
+                console.error("Error fetching bookings:", error);
+                container.innerHTML = "<p style='color:#C0392B;'>We encountered an issue looking up your bookings. Please try again in a moment.</p>";
+            }
+        }
+
+        function openReschedule(docId, currentDate, currentTime) {
+            document.getElementById('rescheduleDocId').value = docId;
+            if(currentDate) document.getElementById('newDate').value = currentDate;
+            document.getElementById('rescheduleSection').style.display = 'block';
+        }
+
+        async function confirmReschedule() {
+            const docId = document.getElementById('rescheduleDocId').value;
+            const newDate = document.getElementById('newDate').value;
+            const newTimeSlot = document.getElementById('newTimeSlot').value;
+
+            if (!newDate) { alert("Please select a new date for your rescheduled session."); return; }
+
+            try {
+                await db.collection("physical_bookings").doc(docId).update({
+                    bookingDate: newDate,
+                    bookingTimeSlot: newTimeSlot,
+                    status: "Rescheduled"
+                });
+                alert("Your booking has been successfully rescheduled!");
+                document.getElementById('rescheduleSection').style.display = 'none';
+                lookupBookings();
+            } catch (error) {
+                console.error("Error updating booking:", error);
+                alert("We were unable to reschedule your booking at this time. Please try again.");
+            }
+        }
+
+        async function cancelBooking(docId, patientName, patientPhone, clinicName, clinicPhone) {
+            if (!confirm("Are you sure you would like to cancel this appointment?")) return;
+
+            try {
+                await db.collection("physical_bookings").doc(docId).update({
+                    status: "Cancelled"
+                });
+
+                const message = encodeURIComponent(`Hello team, my name is ${patientName} (${patientPhone}). I kindly request the cancellation of my physical consultation booking at ${clinicName}. Thank you for your assistance.`);
+                window.open(`https://wa.me/${clinicPhone}?text=${message}`, '_blank');
+
+                alert("Your booking has been successfully cancelled.");
+                lookupBookings();
+            } catch (error) {
+                console.error("Error cancelling booking:", error);
+                alert("We were unable to cancel the booking at this time. Please try again.");
+            }
         }
     </script>
 </body>

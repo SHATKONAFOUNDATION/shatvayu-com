@@ -64,6 +64,11 @@
             text-decoration: none; 
             font-weight: bold; 
             margin-top: 20px; 
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            box-sizing: border-box;
         }
         .btn:hover { background: #22bf5b; }
 
@@ -92,10 +97,12 @@
             color: #ffffff;
         }
     </style>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
 </head>
 <body>
 
-    <!-- Floating Home Return Button -->
     <a href="/" class="back-to-home">
         &larr; Home
     </a>
@@ -104,7 +111,6 @@
         <h1>Authorized Partner Network - Physical Consultations</h1>
         <p>Book an in-person clinical evaluation, manual therapy, or structural vector assessment at an authorized Fasciamax Shatvayu Partner Network clinic.</p>
         
-        <!-- State Picker -->
         <div class="form-group">
             <label for="stateSelect">1. Select State:</label>
             <select id="stateSelect" onchange="onStateChange()">
@@ -116,7 +122,6 @@
             </select>
         </div>
 
-        <!-- City Picker -->
         <div class="form-group">
             <label for="citySelect">2. Select City:</label>
             <select id="citySelect" onchange="onCityChange()" disabled>
@@ -124,7 +129,6 @@
             </select>
         </div>
 
-        <!-- Clinic Picker -->
         <div class="form-group">
             <label for="clinicSelect">3. Select Center:</label>
             <select id="clinicSelect" onchange="onClinicChange()" disabled>
@@ -137,12 +141,24 @@
             <p id="clinicDescDisplay" style="margin-bottom:0;">📍 In-Person Center Consultation<br>🕒 Mon - Sat: 9:00 AM - 7:00 PM</p>
         </div>
 
-        <a id="whatsappBookingBtn" href="#" class="btn" target="_blank" style="display: none;">
+        <button id="whatsappBookingBtn" class="btn" style="display: none;" onclick="bookAndLogToFirestore()">
             💬 Book Physical Slot via WhatsApp
-        </a>
+        </button>
     </div>
 
     <script>
+        // Initialize Firebase
+        const firebaseConfig = {
+            apiKey: "AIzaSyBXD3yyuKWNsn4bAZaLBrXucl_9Z-eauF0",
+            authDomain: "shatkonalife-saas.firebaseapp.com",
+            projectId: "shatkonalife-saas",
+            storageBucket: "shatkonalife-saas.firebasestorage.app",
+            messagingSenderId: "491921572098",
+            appId: "1:491921572098:web:2d3db9b80a48cb89e6421b"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
         // Master database of your partner network locations
         const networkData = {
             "Assam": {
@@ -166,6 +182,8 @@
                 ]
             }
         };
+
+        let selectedClinicData = null;
 
         function onStateChange() {
             const stateSelect = document.getElementById('stateSelect');
@@ -231,23 +249,47 @@
                 return;
             }
 
-            const clinic = networkData[selectedState][selectedCity][clinicIndex];
+            selectedClinicData = networkData[selectedState][selectedCity][clinicIndex];
 
             // Update UI card
-            document.getElementById('clinicNameDisplay').innerText = clinic.name;
-            document.getElementById('clinicDescDisplay').innerHTML = `📍 Location: ${clinic.address}<br>🕒 Mon - Sat: 9:00 AM - 7:00 PM`;
+            document.getElementById('clinicNameDisplay').innerText = selectedClinicData.name;
+            document.getElementById('clinicDescDisplay').innerHTML = `📍 Location: ${selectedClinicData.address}<br>🕒 Mon - Sat: 9:00 AM - 7:00 PM`;
 
-            // Update WhatsApp link & show button
-            const message = encodeURIComponent(`Hi, I would like to book a physical consultation at ${clinic.name}, ${clinic.address}.`);
-            const btn = document.getElementById('whatsappBookingBtn');
-            btn.href = `https://wa.me/${clinic.phone}?text=${message}`;
-            btn.style.display = "block";
+            // Show WhatsApp button
+            document.getElementById('whatsappBookingBtn').style.display = "block";
         }
 
         function resetDisplay() {
+            selectedClinicData = null;
             document.getElementById('clinicNameDisplay').innerText = "Please select your region above";
             document.getElementById('clinicDescDisplay').innerHTML = "📍 In-Person Center Consultation<br>🕒 Mon - Sat: 9:00 AM - 7:00 PM";
             document.getElementById('whatsappBookingBtn').style.display = "none";
+        }
+
+        // Firestore Integration on Button Click
+        async function bookAndLogToFirestore() {
+            if (!selectedClinicData) return;
+
+            const bookingPayload = {
+                clinicName: selectedClinicData.name,
+                address: selectedClinicData.address,
+                phone: selectedClinicData.phone,
+                bookingType: "Physical In-Person Consultation",
+                timestamp: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            try {
+                // Save booking/intent record to Firestore collection 'physical_bookings'
+                await db.collection("physical_bookings").add(bookingPayload);
+                console.log("Booking intent saved successfully to Firestore.");
+            } catch (error) {
+                console.error("Error writing booking to Firestore: ", error);
+            }
+
+            // Open WhatsApp link after logging
+            const message = encodeURIComponent(`Hi, I would like to book a physical consultation at ${selectedClinicData.name}, ${selectedClinicData.address}.`);
+            const whatsappUrl = `https://wa.me/${selectedClinicData.phone}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
         }
     </script>
 </body>

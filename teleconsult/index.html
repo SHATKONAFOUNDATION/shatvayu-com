@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shatvayu - Teleconsultation Booking & Management</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <style>
+        :root {
+            /* Somatic Healing Palette Tokens */
+            --bg-canvas: #F4F6F4;       /* Soft organic off-white/sage tint */
+            --card-bg: #FFFFFF;
+            --primary-earth: #3E5641;    /* Grounding Deep Forest/Sage */
+            --primary-light: #EAF0EC;    /* Soft Sage Tint for active states */
+            --accent-warm: #C28E54;      /* Terracotta/Clay warmth touch */
+            --text-main: #2C352D;        /* Deep charcoal with a warm undertone */
+            --text-muted: #626D63;       /* Muted organic gray-green */
+            --border-color: #D8E0D9;     /* Soft natural border */
+            --success-bg: #F0F7F2;       /* Calming green success container */
+            --success-text: #2D5A3A;    
+            --danger-bg: #FDF2F2;
+            --danger-text: #993333;
+        }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+            background-color: var(--bg-canvas);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            box-sizing: border-box;
+            color: var(--text-main);
+        }
+        .card {
+            background-color: var(--card-bg);
+            max-width: 550px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(62, 86, 65, 0.06);
+            border: 1px solid var(--border-color);
+            box-sizing: border-box;
+            margin: 20px 0;
+        }
+        .nav-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            padding: 8px 14px;
+            border-radius: 6px;
+            transition: all 0.2s ease;
+        }
+        .tab-btn.active {
+            background-color: var(--primary-light);
+            color: var(--primary-earth);
+        }
+        h1 {
+            font-size: 24px;
+            color: var(--text-main);
+            margin-bottom: 10px;
+            margin-top: 0;
+            letter-spacing: -0.01em;
+        }
+        p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        .fulfillment-notice {
+            font-size: 12px;
+            color: var(--primary-earth);
+            font-weight: 600;
+            background-color: var(--primary-light);
+            padding: 10px 14px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .metrics-box {
+            background-color: #F9FBF9;
+            padding: 14px 18px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--primary-earth);
+        }
+        .metric-item {
+            margin: 6px 0;
+            font-size: 14px;
+            color: var(--text-main);
+        }
+        .form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+        .form-group {
+            margin-top: 0;
+            margin-bottom: 0;
+        }
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            font-size: 15px;
+            box-sizing: border-box;
+            background-color: #fff;
+            color: var(--text-main);
+            transition: border-color 0.2s;
+        }
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-earth);
+        }
+        .slot-heading {
+            font-size: 15px;
+            color: var(--text-main);
+            margin-top: 5px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .slots-grid { 
+            display: flex; 
+            flex-wrap: wrap; 
+            gap: 8px; 
+            margin-top: 5px; 
+        }
+        .slot-btn { 
+            padding: 10px 14px; 
+            border: 1px solid var(--border-color); 
+            background: #F4F6F4; 
+            color: var(--text-main); 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 13px;
+            font-weight: 500;
+            transition: 0.2s; 
+        }
+        .slot-btn.selected { 
+            background-color: var(--primary-earth); 
+            color: #FFFFFF; 
+            border-color: var(--primary-earth); 
+        }
+        .slot-btn:disabled { 
+            background: #EAECE9; 
+            border-color: #D0D5D1; 
+            color: #9AA39B; 
+            cursor: not-allowed; 
+            text-decoration: line-through; 
+        }
+        .slot-btn:hover:not(:disabled) {
+            background-color: var(--primary-light);
+            border-color: var(--primary-earth);
+        }
+        .submit-button {
+            margin-top: 15px;
+            background-color: var(--primary-earth);
+            color: #FFFFFF;
+            padding: 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+        }
+        .submit-button:hover {
+            background-color: #2D3F2F;
+        }
+        .action-btn-secondary {
+            background-color: #C85A53;
+            color: #FFFFFF;
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+        .action-btn-secondary:hover {
+            background-color: #A94640;
+        }
+        .success-box {
+            background-color: var(--success-bg);
+            padding: 25px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #C8E6C9;
+            display: none;
+        }
+        .success-box h2 {
+            color: var(--success-text);
+            font-size: 20px;
+            margin-top: 0;
+            margin-bottom: 10px;
+        }
+        .success-box p {
+            color: var(--success-text);
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 15px;
+        }
+        .slot-highlight {
+            font-weight: bold;
+            color: var(--success-text);
+            font-size: 15px;
+        }
+        .manage-panel {
+            display: none;
+        }
+        .booking-card-item {
+            background: #F9FBF9;
+            border: 1px solid var(--border-color);
+            padding: 16px;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+
+        /* Footer Compliance Styles */
+        .site-footer {
+            max-width: 550px;
+            width: 100%;
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 40px;
+            font-size: 12px;
+            color: var(--text-muted);
+            box-sizing: border-box;
+            padding: 0 10px;
+        }
+        .footer-links {
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .footer-links a {
+            color: var(--primary-earth);
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .footer-links a:hover {
+            text-decoration: underline;
+        }
+        .footer-company {
+            line-height: 1.4;
+        }
+
+        /* Floating Home Button */
+        .back-to-home {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            background: var(--primary-earth);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(62, 86, 65, 0.2);
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .back-to-home:hover {
+            background: #2D3F2F;
+            transform: translateY(-2px);
+            color: #ffffff;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="/" id="home-button-id" class="back-to-home">
+        &larr; Home
+    </a>
+
+    <div class="card">
+        <div class="nav-tabs">
+            <button type="button" class="tab-btn active" id="tabBook" onclick="switchTab('book')">New Booking</button>
+            <button type="button" class="tab-btn" id="tabManage" onclick="switchTab('manage')">Manage / Reschedule</button>
+        </div>
+
+        <div id="bookingPanel">
+            <h1 id="title">Clinical Teleconsultation Booking</h1>
+            <p id="subtitle">Based on your assessment score, our clinical team recommends a virtual consultation to review your structural and mechanical load vectors.</p>
+
+            <div class="fulfillment-notice" id="fulfillmentText">
+                🏥 Teleconsultation services fulfilled via Fasciamax Shatvayu Pvt Ltd Partner Network.
+            </div>
+
+            <div class="metrics-box" id="metricsBox">
+                <p class="metric-item"><strong id="scoreLabel">Total Load Score:</strong> <span id="displayScore">0</span> / 180</p>
+                <p class="metric-item"><strong id="vectorLabel">Primary Focus Vector:</strong> <span id="displayVector">GENERAL</span></p>
+                <p class="metric-item"><strong id="feeLabel">Consultation Fee:</strong> ₹499 (Inclusive of taxes)</p>
+            </div>
+
+            <form id="bookingForm" class="form">
+                <div>
+                    <input type="text" id="patientName" placeholder="Enter your full name" required>
+                </div>
+                <div>
+                    <input type="tel" id="patientPhone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="stateSelect">Select State / Region:</label>
+                    <select id="stateSelect" onchange="onStateChange()" required>
+                        <option value="">-- Choose State --</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Manipur">Manipur</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="citySelect">Select City:</label>
+                    <select id="citySelect" onchange="onCityChange()" disabled required>
+                        <option value="">-- Choose State First --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="clinicSelect">Select Partner Center:</label>
+                    <select id="clinicSelect" disabled required>
+                        <option value="">-- Choose City First --</option>
+                    </select>
+                </div>
+
+                <div class="slot-heading" id="slotTitle" style="margin-top: 10px;">Select Appointment Date & Time Slot:</div>
+                
+                <div>
+                    <input type="date" id="appointmentDate" required />
+                </div>
+
+                <div id="slotsContainer" class="slots-grid" style="margin-top: 5px;">
+                    <p class="placeholder-text" style="font-size: 13px; color: var(--text-muted); margin: 0;">Please pick a date above to load open time slots.</p>
+                </div>
+
+                <button type="submit" class="submit-button" id="bookBtn">Proceed to Pay & Book (₹499)</button>
+
+                <p id="disclaimerText" style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 5px; margin-bottom: 0;">
+                    By proceeding, you agree to our 
+                    <a href="/disclaimer.html" target="_blank" style="color: var(--primary-earth); text-decoration: underline;">Teleconsultation Medical Disclaimer</a>.
+                </p>
+            </form>
+
+            <div id="successBox" class="success-box">
+                <h2 id="successTitle">Payment & Consultation Confirmed!</h2>
+                <p id="successDesc">Your payment was successful and securely saved. Click below to notify our network coordinator instantly on WhatsApp.</p>
+                <p class="slot-highlight" id="confirmedSlotText">📌 Selected Slot</p>
+                
+                <a id="whatsappAlertBtn" href="#" target="_blank" style="display: inline-block; background-color: #2D5A3A; color: white; padding: 12px 20px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-top: 10px;">
+                    💬 Send Booking Details to Network WhatsApp
+                </a>
+            </div>
+        </div>
+
+        <div id="managePanel" class="manage-panel">
+            <h1>Manage Your Appointment</h1>
+            <p>Enter your registered phone number to look up active bookings and request a reschedule or cancellation.</p>
+            
+            <div class="form">
+                <div>
+                    <input type="tel" id="lookupPhone" placeholder="Enter registered phone number">
+                </div>
+                <button type="button" class="submit-button" onclick="lookupBookings()">Find My Bookings</button>
+            </div>
+
+            <div id="lookupResults" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+
+    <footer class="site-footer">
+        <div class="footer-links">
+            <a href="/terms.html">Terms of Service</a>
+            <a href="/refund.html">Refund Policy</a>
+            <a href="/privacy.html">Privacy Policy</a>
+        </div>
+        <div class="footer-company">
+            &copy; 2026 Fasciamax Shatvayu Pvt Ltd. All rights reserved.<br>
+            H No 43, Ashoka Greens, Rudrapur Bylane, Chandra Choudhury Path, GMC, Beltola, Guwahati, Assam - 781028
+        </div>
+    </footer>
+
+   <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js";
+        import { getFirestore, collection, query, where, getDocs, addDoc, updateDoc, doc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBXD3yyuKWNsn4bAZaLBrXucl_9Z-eauF0",
+            authDomain: "shatkonalife-saas.firebaseapp.com",
+            projectId: "shatkonalife-saas",
+            storageBucket: "shatkonalife-saas.firebasestorage.app",
+            messagingSenderId: "491921572098",
+            appId: "1:491921572098:web:2d3db9b80a48cb89e6421b"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.switchTab = function(tab) {
+            document.getElementById('tabBook').classList.toggle('active', tab === 'book');
+            document.getElementById('tabManage').classList.toggle('active', tab === 'manage');
+            document.getElementById('bookingPanel').style.display = tab === 'book' ? 'block' : 'none';
+            document.getElementById('managePanel').style.display = tab === 'manage' ? 'block' : 'none';
+        };
+
+        const networkData = {
+            "Assam": { "Guwahati": [{ name: "Tanman Physiotherapy Clinic", address: "Guwahati, Assam" }] },
+            "Goa": { "Goa": [{ name: "Sushila Physiotherapy Clinic", address: "Goa" }] },
+            "Karnataka": { "Bangalore": [{ name: "Aagun Physiotherapy Clinic", address: "Bangalore, Karnataka" }] },
+            "Manipur": { "Imphal": [{ name: "Kaka Physiotherapy Clinic", address: "Imphal, Manipur" }] }
+        };
+
+        window.onStateChange = function() {
+            const state = document.getElementById('stateSelect').value;
+            const city = document.getElementById('citySelect');
+            const clinic = document.getElementById('clinicSelect');
+            city.innerHTML = '<option value="">-- Choose City --</option>';
+            clinic.innerHTML = '<option value="">-- Choose City First --</option>';
+            city.disabled = clinic.disabled = true;
+
+            if (state && networkData[state]) {
+                Object.keys(networkData[state]).forEach(c => {
+                    const opt = document.createElement('option');
+                    opt.value = opt.textContent = c;
+                    city.appendChild(opt);
+                });
+                city.disabled = false;
+            }
+        };
+
+        window.onCityChange = function() {
+            const state = document.getElementById('stateSelect').value;
+            const city = document.getElementById('citySelect').value;
+            const clinic = document.getElementById('clinicSelect');
+            clinic.innerHTML = '<option value="">-- Choose Center --</option>';
+            clinic.disabled = true;
+
+            if (state && city && networkData[state][city]) {
+                networkData[state][city].forEach(cl => {
+                    const opt = document.createElement('option');
+                    opt.value = opt.textContent = cl.name;
+                    clinic.appendChild(opt);
+                });
+                clinic.disabled = false;
+            }
+        };
+
+        const MASTER_SLOTS = ["09:00 AM", "09:30 AM", "10:00 AM", "10:30 AM", "11:00 AM", "11:30 AM", "04:00 PM", "04:30 PM", "05:00 PM"];
+        let selectedTimeSlot = null;
+        let selectedAppointmentDate = null;
+
+        function initCalendar() {
+            const dateInput = document.getElementById("appointmentDate");
+            const slotsContainer = document.getElementById("slotsContainer");
+            if (!dateInput || !slotsContainer) return;
+
+            const today = new Date();
+            const maxDate = new Date();
+            maxDate.setMonth(today.getMonth() + 2);
+            dateInput.min = formatDateISO(today);
+            dateInput.max = formatDateISO(maxDate);
+
+            dateInput.addEventListener("change", async (e) => {
+                selectedAppointmentDate = e.target.value;
+                if (!selectedAppointmentDate) {
+                    slotsContainer.innerHTML = '<p style="font-size: 13px; color: #888; margin: 0;">Please pick a valid date above.</p>';
+                    selectedTimeSlot = null;
+                    return;
+                }
+                slotsContainer.innerHTML = '<p style="font-size: 13px; color: #555; margin: 0;">Loading available slots...</p>';
+                selectedTimeSlot = null;
+                const bookedSlots = await fetchBookedSlotsForDate(selectedAppointmentDate);
+                renderSlotUI(slotsContainer, bookedSlots);
+            });
+        }
+
+        function formatDateISO(d) {
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        async function fetchBookedSlotsForDate(dateStr) {
+            try {
+                const q = query(collection(db, "teleconsult_bookings"), where("date", "==", dateStr), where("status", "==", "confirmed"));
+                const snapshot = await getDocs(q);
+                const booked = [];
+                snapshot.forEach(doc => booked.push(doc.data().timeSlot));
+                return booked;
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function renderSlotUI(slotsContainer, bookedSlots) {
+            slotsContainer.innerHTML = "";
+            selectedTimeSlot = null;
+            MASTER_SLOTS.forEach(slot => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "slot-btn";
+                btn.textContent = slot;
+                if (bookedSlots.includes(slot)) {
+                    btn.disabled = true;
+                } else {
+                    btn.addEventListener("click", () => {
+                        document.querySelectorAll(".slot-btn").forEach(b => b.classList.remove("selected"));
+                        btn.classList.add("selected");
+                        selectedTimeSlot = slot;
+                    });
+                }
+                slotsContainer.appendChild(btn);
+            });
+        }
+
+        document.addEventListener("DOMContentLoaded", () => { initCalendar(); });
+
+        window.lookupBookings = async function() {
+            const phone = document.getElementById('lookupPhone').value.trim();
+            const resultsDiv = document.getElementById('lookupResults');
+            if (!phone) {
+                alert("Please enter a phone number.");
+                return;
+            }
+            resultsDiv.innerHTML = "<p>Searching active bookings...</p>";
+            try {
+                const q = query(collection(db, "teleconsult_bookings"), where("phone", "==", phone), where("status", "in", ["confirmed", "reschedule_requested"]));
+                const snapshot = await getDocs(q);
+                if (snapshot.empty) {
+                    resultsDiv.innerHTML = "<p style='color: #993333;'>No active confirmed bookings found for this phone number.</p>";
+                    return;
+                }
+                resultsDiv.innerHTML = "";
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    const docId = docSnap.id;
+                    const item = document.createElement('div');
+                    item.className = "booking-card-item";
+                    
+                    let statusNote = data.status === "reschedule_requested" 
+                        ? `<p style="color: #993333; font-weight: bold;">⏳ Reschedule Requested to: ${data.requestedDate} (${data.requestedSlot}). Pending clinic confirmation.</p>`
+                        : `<p><strong>Current Slot:</strong> ${data.date} at ${data.timeSlot}</p>`;
+
+                    item.innerHTML = `
+                        <p><strong>Name:</strong> ${data.name}<br>
+                        <strong>Center:</strong> ${data.partnerCenter} (${data.city})<br>
+                        ${statusNote}</p>
+                        <div id="reschedule-wrap-${docId}" style="margin-top: 10px;">
+                            ${data.status !== "reschedule_requested" ? `<button type="button" class="submit-button" style="margin-top:0; padding:8px 12px; font-size:13px;" onclick="showRescheduleInputs('${docId}')">Request Reschedule</button>` : ''}
+                            <button type="button" class="action-btn-secondary" onclick="cancelBooking('${docId}', '${data.name}', '${data.phone}')">Cancel Booking</button>
+                        </div>
+                    `;
+                    resultsDiv.appendChild(item);
+                });
+            } catch (err) {
+                resultsDiv.innerHTML = "<p style='color: #993333;'>Error retrieving bookings. Please try again.</p>";
+            }
+        };
+
+        window.showRescheduleInputs = function(docId) {
+            const wrap = document.getElementById(`reschedule-wrap-${docId}`);
+            wrap.innerHTML = `
+                <div style="margin-top:10px;">
+                    <label>Select Preferred New Date:</label>
+                    <input type="date" id="newDate-${docId}" style="margin-bottom:8px;">
+                    <label>Select Preferred Time Slot:</label>
+                    <select id="newSlot-${docId}" style="margin-bottom:8px;">
+                        <option value="09:00 AM">09:00 AM</option>
+                        <option value="10:00 AM">10:00 AM</option>
+                        <option value="11:00 AM">11:00 AM</option>
+                        <option value="04:00 PM">04:00 PM</option>
+                        <option value="05:00 PM">05:00 PM</option>
+                    </select>
+                    <button type="button" class="submit-button" style="margin-top:0; padding:8px 12px; font-size:13px;" onclick="submitRescheduleRequest('${docId}')">Submit Reschedule Request to Clinic</button>
+                </div>
+            `;
+            const today = new Date();
+            document.getElementById(`newDate-${docId}`).min = formatDateISO(today);
+        };
+
+        window.submitRescheduleRequest = async function(docId) {
+            const newDate = document.getElementById(`newDate-${docId}`).value;
+            const newSlot = document.getElementById(`newSlot-${docId}`).value;
+            if (!newDate) {
+                alert("Please select a new date.");
+                return;
+            }
+            try {
+                await updateDoc(doc(db, "teleconsult_bookings", docId), {
+                    status: "reschedule_requested",
+                    requestedDate: newDate,
+                    requestedSlot: newSlot
+                });
+
+                const networkWhatsApp = "919395503196"; 
+                const message = encodeURIComponent(
+                    `⚠️ *Reschedule Request Alert!*\n\nBooking ID: ${docId}\n📅 Requested New Date: ${newDate}\n📌 Requested Slot: ${newSlot}\n\nPlease check the admin dashboard to review and approve.`
+                );
+                
+                window.open(`https://wa.me/${networkWhatsApp}?text=${message}`, '_blank');
+
+                alert("Reschedule request submitted successfully! Clinic partner notified.");
+                lookupBookings();
+            } catch (err) {
+                alert("Failed to submit reschedule request. Please try again.");
+            }
+        };
+
+        window.cancelBooking = async function(docId, patientName, patientPhone) {
+            if (!confirm("Are you sure you want to cancel this booking? A refund will be initiated per our refund policy.")) return;
+            try {
+                await updateDoc(doc(db, "teleconsult_bookings", docId), {
+                    status: "cancelled"
+                });
+
+                const networkWhatsApp = "919395503196"; 
+                const message = encodeURIComponent(
+                    `Hi, I've just cancelled my teleconsultation booking.\n\n` +
+                    `👤 Name: ${patientName}\n` +
+                    `📞 Phone: ${patientPhone}\n` +
+                    `🆔 Booking ID: ${docId}\n\n` +
+                    `Could you please help process my refund? Thank you!`
+                );
+                
+                window.open(`https://wa.me/${networkWhatsApp}?text=${message}`, '_blank');
+
+                alert("Booking cancelled successfully. Our finance desk has been notified via WhatsApp to process your refund within 3-5 business days.");
+                lookupBookings();
+            } catch (err) {
+                alert("Failed to cancel booking. Please contact support.");
+            }
+        };
+
+        // Smart Handling for Assessment vs Direct Visitors
+        const urlParams = new URLSearchParams(window.location.search);
+        const score = urlParams.get('score');
+        const vector = urlParams.get('vector');
+
+        if (!score) {
+            // Direct visitor without assessment score
+            document.getElementById('metricsBox').style.display = 'none';
+            document.getElementById('title').innerText = "Expert Clinical Teleconsultation";
+            document.getElementById('subtitle').innerText = "Book a direct session with our clinical specialists to evaluate your structural tension, movement patterns, and physical pain points.";
+        } else {
+            // Assessment user
+            document.getElementById('displayScore').innerText = score;
+            document.getElementById('displayVector').innerText = vector || 'GENERAL';
+        }
+
+        document.getElementById('bookingForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const name = document.getElementById('patientName').value;
+            const phone = document.getElementById('patientPhone').value;
+            const state = document.getElementById('stateSelect').value;
+            const city = document.getElementById('citySelect').value;
+            const clinic = document.getElementById('clinicSelect').value;
+            const chosenDate = selectedAppointmentDate;
+            const chosenSlot = selectedTimeSlot;
+            const activeVector = vector || 'DIRECT_BOOKING';
+            const activeScore = score || 'N/A';
+
+            if (!chosenDate || !chosenSlot) {
+                alert("Please select both a valid appointment date and an available time slot.");
+                return;
+            }
+
+            var options = {
+                "key": "rzp_test_TSkVVxxC4GzB35",
+                "amount": 49900,
+                "currency": "INR",
+                "name": "Fasciamax Shatvayu Pvt Ltd",
+                "description": `Virtual Teleconsultation (${activeVector})`,
+                "handler": async function (response) {
+                    try {
+                        await addDoc(collection(db, "teleconsult_bookings"), {
+                            name, phone, state, city, partnerCenter: clinic, score: activeScore, vector: activeVector,
+                            serviceType: "teleconsult", date: chosenDate, timeSlot: chosenSlot,
+                            amount: 499, partnerNetwork: "Fasciamax Shatvayu Pvt Ltd",
+                            paymentId: response.razorpay_payment_id, status: "confirmed", createdAt: serverTimestamp()
+                        });
+
+                        const networkWhatsApp = "919395503196";
+                        const message = encodeURIComponent(
+                            `*New Teleconsultation Booking!* 🏥\n\n👤 Name: ${name}\n📞 Phone: ${phone}\n📍 Region: ${city}, ${state}\n🏥 Center: ${clinic}\n📅 Date: ${chosenDate}\n📌 Slot: ${chosenSlot}\n⚡ Vector: ${activeVector} (Score: ${activeScore})\n💳 Payment ID: ${response.razorpay_payment_id}`
+                        );
+                        document.getElementById('whatsappAlertBtn').href = `https://wa.me/${networkWhatsApp}?text=${message}`;
+                        document.getElementById('bookingForm').style.display = 'none';
+                        document.getElementById('successBox').style.display = 'block';
+                        document.getElementById('confirmedSlotText').innerText = `📌 ${chosenDate} | ${chosenSlot} | Center: ${clinic} (${city})`;
+                    } catch (e) {
+                        alert("Payment successful, but error logging booking. Contact support with Payment ID: " + response.razorpay_payment_id);
+                    }
+                },
+                "prefill": { name, contact: phone },
+                "theme": { "color": "#3E5641" }
+            };
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+        });
+    </script>
+</body>
+</html>

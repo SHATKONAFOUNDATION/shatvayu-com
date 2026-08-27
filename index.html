@@ -3,219 +3,568 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Shatkona Life Somatic Healing</title>
-    <link rel="stylesheet" href="style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content="Fasciamax Shatvayu Pvt Ltd: Specialized teleconsultation and clinical booking services for fibromyalgia and myofascial pain syndrome (MPS) by trauma-informed, somatic-experienced physiotherapists.">
+    <title>Shatvayu | Fibromyalgia & Somatic Physiotherapy Teleconsultations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-canvas: #F7F9FC;        /* Clean, modern light tech background */
+            --surface: #FFFFFF;          /* Clean crisp cards */
+            --text-main: #1E293B;        /* Deep slate text for high readability */
+            --text-muted: #64748B;       /* Muted slate gray */
+            --primary-earth: #2563EB;    /* Vibrant logo-aligned blue */
+            --primary-light: #EFF6FF;    /* Soft blue tint for hover states */
+            --accent-highlight: #D97706; /* Warm gold/amber highlight matching the DNA strand */
+            --border: #E2E8F0;           /* Clean modern border */
+            --radius: 8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #F3F4F6 0%, #E9EEF6 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Minimalist Crisp Elite Navigation */
+        .site-nav {
+            position: sticky;
+            top: 0;
+            background: rgba(247, 249, 252, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 24px;
+        }
+
+        .logo img {
+            max-height: 52px; /* Scaled up for crisp presence */
+            width: auto;
+            display: block;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+            transition: color 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-earth);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+            border-radius: 4px;
+        }
+
+        .menu-toggle span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--text-main);
+            margin: 4px 0;
+            transition: transform 0.2s ease, opacity 0.2s ease;
+        }
+
+        /* Crisp Elite Hero Section */
+        .hero {
+            max-width: 800px;
+            margin: 80px auto 60px;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.15;
+            background: linear-gradient(135deg, #7C3AED 0%, #2563EB 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: clamp(15px, 2vw, 17px);
+            color: var(--text-muted);
+            font-weight: 400;
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        /* Buttons Architecture */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: var(--primary-earth);
+            color: #FFFFFF;
+            box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: #1D4ED8;
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(8px);
+            color: var(--text-main);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-earth);
+            background-color: var(--primary-light);
+        }
+
+        /* Distinct Reviewer/Compliance Highlight Buttons */
+        .btn-reviewer {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            border-radius: var(--radius);
+            text-decoration: none;
+            background: linear-gradient(135deg, #FEF3C7 0%, #FDE68A 100%);
+            color: #92400E;
+            border: 1px solid #F59E0B;
+            box-shadow: 0 2px 6px rgba(217, 119, 6, 0.12);
+            transition: all 0.2s ease;
+        }
+
+        .btn-reviewer:hover {
+            background: linear-gradient(135deg, #FDE68A 0%, #FCD34D 100%);
+            border-color: #D97706;
+            color: #78350F;
+            transform: translateY(-1px);
+        }
+
+        /* 3D Glassmorphism Dual-Path Grid Architecture */
+        .dual-path {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+        }
+
+        .card {
+            position: relative;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            padding: 36px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            /* 3D Depth: Layered soft shadows + inner top reflection light */
+            box-shadow: 
+                0 20px 40px -15px rgba(30, 41, 59, 0.08),
+                0 0 20px rgba(37, 99, 235, 0.04),
+                inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            overflow: hidden;
+        }
+
+        /* Top Colored Light Refraction Accent Line */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--card-accent, var(--primary-earth));
+            opacity: 0.85;
+            transition: height 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-6px) scale(1.01);
+            background: rgba(255, 255, 255, 0.88);
+            box-shadow: 
+                0 30px 60px -15px rgba(30, 41, 59, 0.12),
+                0 0 30px rgba(37, 99, 235, 0.08),
+                inset 0 1px 0 rgba(255, 255, 255, 1);
+            border-color: var(--card-accent, var(--primary-earth));
+        }
+
+        .card:hover::before {
+            height: 6px;
+        }
+
+        /* Unique Color Theme Variations for Each 3D Card */
+        .card.teleconsult {
+            --card-accent: #2563EB; /* Vibrant Blue */
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(239, 246, 255, 0.65) 100%);
+        }
+
+        .card.clinical {
+            --card-accent: #0D9488; /* Deep Teal */
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(240, 253, 250, 0.65) 100%);
+        }
+
+        .card.somatic {
+            --card-accent: #7C3AED; /* Rich Violet */
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.82) 0%, rgba(245, 243, 255, 0.65) 100%);
+        }
+
+        .experts-box, .mission-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: var(--radius);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: 0 8px 32px 0 rgba(37, 99, 235, 0.06);
+            transition: all 0.3s ease;
+        }
+
+        .experts-box:hover, .mission-card:hover {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: rgba(37, 99, 235, 0.3);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px 0 rgba(37, 99, 235, 0.12);
+        }
+
+        .card h3 {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            color: var(--text-main);
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .card .btn {
+            align-self: flex-start;
+            padding: 8px 16px;
+            font-size: 13px;
+        }
+
+        /* Specialists Banner Section */
+        .experts-section {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+        }
+
+        .experts-box {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 48px 32px;
+        }
+
+        .experts-box h2 {
+            font-size: 24px;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+        }
+
+        .experts-box p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Mission Section */
+        .mission {
+            max-width: 1200px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .mission-card {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .mission-card h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .mission-card p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        /* Contact Section */
+        #contact {
+            max-width: 800px;
+            margin: 0 auto 80px;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        #contact h2 {
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        #contact p {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        #contact a {
+            color: var(--primary-earth);
+            text-decoration: underline;
+        }
+
+        /* Crisp Elite Footer */
+        footer {
+            border-top: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 48px 24px;
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        .footer-compliance-box {
+            background: linear-gradient(135deg, rgba(254, 243, 199, 0.6) 0%, rgba(253, 230, 138, 0.6) 100%);
+            border: 1px solid #F59E0B;
+            border-radius: var(--radius);
+            padding: 24px;
+            max-width: 700px;
+            margin: 0 auto 28px;
+            text-align: center;
+        }
+
+        .footer-reviewer-actions {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .footer-links {
+            margin-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin: 0 12px;
+            transition: color 0.2s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-earth);
+        }
+
+        .legal-entities {
+            max-width: 700px;
+            margin: 0 auto 16px;
+            line-height: 1.5;
+        }
+
+        .legal-address {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Responsive Breakpoints & Clean Mobile Header Menu */
+        @media(max-width: 768px) {
+            .menu-toggle { display: block; }
+            .site-nav.active .menu-toggle span:nth-child(1) {
+                transform: translateY(6px) rotate(45deg);
+            }
+            .site-nav.active .menu-toggle span:nth-child(2) {
+                opacity: 0;
+            }
+            .site-nav.active .menu-toggle span:nth-child(3) {
+                transform: translateY(-6px) rotate(-45deg);
+            }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.95);
+                backdrop-filter: blur(12px);
+                position: absolute;
+                top: 100%;
+                left: 0;
+                padding: 20px 24px 24px;
+                border-bottom: 1px solid var(--border);
+                gap: 14px;
+                text-align: left;
+                box-shadow: 0 12px 24px rgba(0,0,0,0.06);
+            }
+            .site-nav.active .nav-links { display: flex; }
+            .footer-reviewer-actions { flex-direction: column; align-items: stretch; }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- NAVBAR -->
-    <nav class="navbar">
-        <div class="logo-container">
-            <img src="assets/unbind-logo.png" alt="Shatvayu UnbInd Logo" class="brand-logo">
-        </div>
-        <div class="nav-links">
-            <a href="#protocol">Protocol</a>
-            <a href="#pricing">Subscriptions</a>
-            <a href="#research">Research</a>
-            <a href="#testimonials">Evidence</a>
+    <nav class="site-nav">
+        <div class="nav-container">
+            <div class="logo">
+                <a href="/"><img src="assets/images/logo.png" alt="Fasciamax Shatvayu Logo"></a>
+            </div>
+            
+            <button class="menu-toggle" aria-label="Toggle navigation" onclick="document.querySelector('.site-nav').classList.toggle('active')">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <div class="nav-links">
+                <a href="/">Home</a>
+                <a href="https://www.somaticbharat.org" target="_blank">Take the Quiz</a>
+                <a href="/teleconsult/">Teleconsult</a>
+                <a href="/shatkonalife-center.html">Clinical Bookings</a>
+                <a href="specialists.html">Specialists</a>
+                <a href="#contact">Contact</a>
+            </div>
         </div>
     </nav>
 
-    <!-- HERO SECTION WITH PREMIUM LINEAR GRADIENT OVERLAY -->
     <header class="hero">
-        <div class="hero-bg-overlay"></div>
-        <div class="hero-inner">
-            <div class="corporate-seal">A FASCIAMAX CLINICAL INNOVATION</div>
-            <h1 class="hero-brand-title">SHATKONA LIFE</h1>
-            <h2 class="hero-architecture-tag">Care Beyond Comfort • Physical & Somatic Healing</h2>
-            
-            <div class="hero-credentials">
-                <span>NIMHANS Pedigree</span>
-                <span class="dot">•</span>
-                <span>Apollo Clinical Roots</span>
-                <span class="dot">•</span>
-                <span>CPRIMA Research</span>
-            </div>
-        </div>
+        <h1>Specialized Care for Fibromyalgia & Myofascial Pain.</h1>
+        <p>A corporate health service by <strong>Fasciamax Shatvayu Pvt Ltd</strong>. Connecting patients with expert, trauma-informed physiotherapists specializing in somatic experience, nervous system regulation, and chronic pain recovery.</p>
+        <a href="/teleconsult/" class="btn btn-primary">Book a Teleconsultation</a>
     </header>
 
-    <!-- THE SHATKONA RESET PROTOCOL -->
-    <section id="protocol" class="protocol-section">
-        <h2 class="section-title">The Shatkona Reset Protocol</h2>
-        <p class="section-intro">Six Pillars of Bio-Architectural Restoration</p>
-
-        <div class="protocol-grid">
-            <div class="protocol-card">
-                <div class="pillar-num">01</div>
-                <h3>Prana Pulse</h3>
-                <p class="science-tag">Vagal Toning & HRV</p>
-                <p>Transitioning the Autonomic Nervous System from Sympathetic dominance to Parasympathetic resonance. Shifting blood chemistry through precision Pranayama.</p>
+    <section class="dual-path">
+        <div class="card teleconsult">
+            <div>
+                <h3>Fibromyalgia & Myofascial Pain Syndrome Teleconsultations</h3>
+                <p>Secure online video consultations tailored for Fibromyalgia and Myofascial Pain Syndrome (MPS). Consult directly with licensed physiotherapists trained in somatic tracking and central sensitization management.</p>
             </div>
+            <a href="/teleconsult/" class="btn btn-primary">Schedule Teleconsult</a>
+        </div>
 
-            <div class="protocol-card">
-                <div class="pillar-num">02</div>
-                <h3>Myofascial Liberation</h3>
-                <p class="science-tag">Structural Decompression</p>
-                <p>Systematic release of the 12 primary fascial lines. Dissolving trigger points to restore lymphatic drainage and tissue "slide and glide."</p>
+        <div class="card clinical">
+            <div>
+                <h3>In-Person Clinical Bookings</h3>
+                <p>Book structured physical evaluations and hands-on manual therapy sessions at authorized clinical partner centers (including Tanman Physiotherapy Clinic) for targeted fascial release.</p>
             </div>
+            <a href="/shatkonalife-center.html" class="btn btn-secondary">Book Clinical Visit</a>
+        </div>
 
-            <div class="protocol-card">
-                <div class="pillar-num">03</div>
-                <h3>Yogic Stretching</h3>
-                <p class="science-tag">Kinetic Chain Integration</p>
-                <p>Therapeutic elongation of the anterior and posterior chains. Reversing postural collapse by restoring length to major muscle groups.</p>
+        <div class="card somatic">
+            <div>
+                <h3>Somatic Bharat Integration</h3>
+                <p>Take our diagnostic baseline assessment to match your precise central nervous system presentation with the right somatic physiotherapist expert panel.</p>
             </div>
-
-            <div class="protocol-card">
-                <div class="pillar-num">04</div>
-                <h3>Stability Scaffolding</h3>
-                <p class="science-tag">Functional Core Synergetics</p>
-                <p>Neuromuscular re-education focusing on the pelvic floor and deep core stabilizers. Creating a permanent Bio-Mechanical Shield.</p>
-            </div>
-
-            <div class="protocol-card">
-                <div class="pillar-num">05</div>
-                <h3>Neural Harmonization</h3>
-                <p class="science-tag">Plexus Alignment</p>
-                <p>Electromagnetic alignment of the major neural plexuses and CSF flow. Shielding the individual from environmental and digital toxicity.</p>
-            </div>
-
-            <div class="protocol-card">
-                <div class="pillar-num">06</div>
-                <h3>Yoga Nidra</h3>
-                <p class="science-tag">Cortical Reprogramming</p>
-                <p>Inducing Theta-wave brain states for deep neuroplasticity. Rewiring the subconscious mind for a life of patient independence.</p>
-            </div>
+            <a href="https://www.somaticbharat.org" class="btn btn-secondary" target="_blank">Take Baseline Assessment</a>
         </div>
     </section>
 
-    <!-- MANDATORY COMPLIANCE: TANMAN APP SUBSCRIPTION PRICING TIERS -->
-    <section id="pricing" class="pricing-section">
-        <div class="pricing-container">
-            <h2 class="section-title" style="color: #E8F0ED;">Shatkona Life Digital Subscriptions</h2>
-            <p class="section-intro" style="color: #BCCBC6; margin-bottom: 40px;">Select your calibrated somatic recovery track as determined by your baseline markers.</p>
-            
-            <div class="pricing-grid">
-                <!-- TIER 1: BASELINE -->
-                <div class="tier-card-web">
-                    <span class="tier-badge-web">LEVEL: MAINTENANCE</span>
-                    <h3>Online Fibro Maintenance</h3>
-                    <p class="tier-description-web">Your system requires steady, rhythmic sensory input to lower nervous system reactivity. This track focuses on long-term home-care desensitization.</p>
-                    <div class="features-list">
-                        <p>✓ Access to 6-Chapter Somatic Pathways</p>
-                        <p>✓ Rhythmic Nervous System Vagal Toning</p>
-                        <p>✓ Bi-weekly Neuro-somatic Progress Checkins</p>
-                    </div>
-                    <div class="price-box">
-                        <span class="currency">₹2,400</span> <span class="duration">/ month</span>
-                        <p class="inr-approx">Approx. ₹2,400 INR / billed monthly</p>
-                    </div>
-                    <button class="cta-gold-pricing">Subscribe to Baseline</button>
-                </div>
-
-                <!-- TIER 2: ADVANCED CLINIC HYBRID -->
-                <div class="tier-card-web featured-tier">
-                    <span class="tier-badge-web" style="color: #FFF; background: #C5A059;">LEVEL: ADVANCED CLINIC</span>
-                    <h3>Teleconsult & In-Person Hybrid</h3>
-                    <p class="tier-description-web">High-reactivity protocols. We bridge your comprehensive digital home-care interface with specialized clinical, in-person therapeutic intervention.</p>
-                    <div class="features-list">
-                        <p>✓ Comprehensive 6-Chapter Advanced Pathway</p>
-                        <p>✓ Priority Teleconsultation with Lead Clinicians</p>
-                        <p>✓ 2 Monthly In-Person Targeted Fascial Interventions</p>
-                    </div>
-                    <div class="price-box">
-                        <span class="currency">₹7,400</span> <span class="duration">/ month</span>
-                        <p class="inr-approx">Approx. ₹7,400 INR / billed monthly</p>
-                    </div>
-                    <button class="cta-gold-pricing active-cta">Subscribe to Advanced</button>
-                </div>
-            </div>
+    <section class="experts-section">
+        <div class="experts-box">
+            <h2>Our Trauma-Informed Somatic Physiotherapists</h2>
+            <p>Meet our panel of clinicians specializing in somatic experience, chronic fatigue management, and deep structural myofascial vector assessments.</p>
+            <a href="specialists.html" class="btn btn-primary">View Specialist Profiles</a>
         </div>
     </section>
 
-    <!-- EPIGENETIC FLUSH SECTION -->
-    <section id="bithika" class="flush-section">
-        <div class="flush-container">
-            <div class="flush-text">
-                <span class="science-label">The Clinical Frontier</span>
-                <h2>The Epigenetic Flush</h2>
-                <p>The culmination of the Shatkona Reset Protocol is a molecular reset. Our proprietary protocols facilitate the deactivation of pro-inflammatory master switches.</p>
-                
-                <div class="science-breakdown">
-                    <div class="pathway-item">
-                        <h4>NF-κB Inhibition</h4>
-                        <p>Utilizing high-potency protocols to down-regulate the master switch of inflammation at the genomic level.</p>
-                    </div>
-                    <div class="pathway-item">
-                        <h4>Pain Switch Deactivation</h4>
-                        <p>Moving beyond topical relief to switch off pro-inflammatory gene expression (IL-6, TNF-α).</p>
-                    </div>
-                </div>
-            </div>
-            <div class="flush-image">
-                <div class="placeholder-box">Molecular Architecture</div>
-            </div>
+    <section class="mission">
+        <div class="mission-card">
+            <h2>Our Impact: Somatic Bharat Movement</h2>
+            <p>Advancing somatic literacy and comprehensive recovery solutions for chronic pain across India.</p>
+            <a href="https://www.somaticbharat.org" class="btn btn-secondary" target="_blank">Support the Movement</a>
         </div>
     </section>
 
-    <!-- RESEARCH NOTE -->
-    <section id="research" class="research-note">
-        <div class="note-container">
-            <h2>Independent Researcher’s Statement</h2>
-            <p><strong>Fasciamax Shatvayu Pvt Ltd</strong> is a private innovation initiative. Our clinical studies and proprietary neuro-somatic protocols are independently developed to contribute to the vision of a resilient India. We are a private clinical bridge to optimized human performance.</p>
-        </div>
+    <section id="contact">
+        <h2>Contact & Support</h2>
+        <p>Get in touch with Fasciamax Shatvayu Pvt Ltd for appointment scheduling, corporate support, or inquiries:</p>
+        <p><strong>Support Email:</strong> <a href="mailto:support@shatvayu.com">support@shatvayu.com</a></p>
+        <p><strong>WhatsApp / Phone:</strong> <a href="https://wa.me/919395503196" target="_blank">+91 93955 03196</a></p>
     </section>
 
-    <!-- EVIDENCE SECTION -->
-    <section id="testimonials" class="testimonial-section">
-        <h2 class="section-title">Clinical Evidence & Affidavits</h2>
-        <p class="section-sub">Documented recoveries from the Shatvayu Private Research Initiative (CPRIMA)</p>
-
-        <div class="testimonial-grid">
-            <div class="case-card">
-                <span class="case-label">Case Study: Structural Recovery</span>
-                <p class="case-quote">"After years of 'locked' mobility, the Shatkona Protocol provided a literal decoupling of the pain."</p>
-                <div class="case-author">
-                    <strong>Zonal Manager</strong>
-                    <span>Punjab & Sind Bank</span>
-                </div>
-            </div>
-
-            <div class="case-card">
-                <span class="case-label">Case Study: Bio-Mechanical Shield</span>
-                <p class="case-quote">"The SHATKONA LIFE NeSLA Protocol fixed my Tech-Neck and alignment issues within 12 days."</p>
-                <div class="case-author">
-                    <strong>Senior Executive</strong>
-                    <span>Assam Secretariat</span>
-                </div>
+    <footer>
+        <div class="footer-compliance-box">
+            <div class="footer-reviewer-actions">
+                <a href="/privacy.html" class="btn-reviewer">🛡️ Privacy Policy</a>
+                <a href="/terms.html" class="btn-reviewer">📜 Terms of Service</a>
+                <a href="/refund.html" class="btn-reviewer">💳 Refund Policy</a>
             </div>
         </div>
-    </section>
 
-    <!-- MANDATORY RAZORPAY COMPLIANCE FOOTER -->
-    <footer class="compliance-footer" style="background: #0F1A15; color: #BCCBC6; padding: 40px 20px; text-align: center; font-family: 'Inter', sans-serif; font-size: 13px; border-top: 1px solid rgba(255,255,255,0.05); line-height: 1.6;">
-        <div class="footer-container" style="max-width: 1200px; margin: 0 auto;">
-            <p style="margin: 0 0 10px 0; color: #E8F0ED; font-weight: 600; letter-spacing: 0.5px;">
-                &copy; 2026 Fasciamax Shatvayu Pvt Ltd. All Rights Reserved.
-            </p>
-            
-            <p style="margin: 0 0 20px 0; color: #BCCBC6; opacity: 0.8;">
-                Contact Support: <a href="mailto:support@shatvayu.com" style="color: #C5A059; text-decoration: none;">support@shatvayu.com</a> 
-                <span style="margin: 0 8px; color: rgba(255,255,255,0.1);">|</span> 
-                Registered Corporate Address: 43, Ashoka Greens, Rudrapur Bylane, Chandra Choudhury Path, Guwahati, Assam-781028
-            </p>
-            
-            <div class="legal-links" style="margin-top: 15px; font-weight: 600; font-size: 12px; letter-spacing: 0.3px;">
-                <a href="/terms.html" style="color: #C5A059; text-decoration: none; margin: 0 12px; transition: color 0.2s;">Terms & Conditions</a> 
-                <span style="color: rgba(255,255,255,0.1);">•</span> 
-                <a href="/privacy.html" style="color: #C5A059; text-decoration: none; margin: 0 12px; transition: color 0.2s;">Privacy Policy</a> 
-                <span style="color: rgba(255,255,255,0.1);">•</span> 
-                <a href="/refunds.html" style="color: #C5A059; text-decoration: none; margin: 0 12px; transition: color 0.2s;">Refund & Cancellation Policy</a>
-            </div>
+        <div class="legal-entities">
+            <span style="display: block; margin-bottom: 4px;">Core Business Entity: Fasciamax Shatvayu Pvt Ltd</span>
+            <span style="display: block; margin-bottom: 4px;">Services: Teleconsultation & Clinical Bookings for Fibromyalgia and MPS by Somatic Physiotherapists</span>
+            <span style="display: block; margin-bottom: 4px;">Authorized Clinical Partner Network: Tanman Physiotherapy Clinic & Associated Centers</span>
+            <span style="display: block;">Social Impact Initiative: Somatic Bharat Movement</span>
+        </div>   
+
+        <div class="legal-address">
+            <p>H No 43, Ashoka Greens, Rudrapur Bylane, Chandra Choudhury Path, GMC, Beltola, Guwahati, Assam - 781028</p>
+            <p style="margin-top: 4px;">&copy; 2026 Fasciamax Shatvayu Pvt Ltd. All rights reserved.</p>
         </div>
     </footer>
 
-    <script src="script.js"></script>
 </body>
 </html>

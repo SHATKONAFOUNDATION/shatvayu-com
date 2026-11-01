@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shatkona Therapeutic Yoga | Shatvayu</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a4d40;
+            --primary-light: #2c6e5e;
+            --secondary-color: #d97706;
+            --bg-light: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #475569;
+            --border-color: #e2e8f0;
+            --white: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Top Notification Bar */
+        .top-bar {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 8px 16px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Header Navigation */
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 16px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+
+        .logo-sub {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary-light);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 80px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .badge-line {
+            display: inline-block;
+            background: #e6f4f1;
+            color: var(--primary-color);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .hero p.subtitle {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 800px;
+            margin: 0 auto 32px;
+            font-weight: 500;
+        }
+
+        .hero-bullets {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .bullet-item {
+            background: var(--white);
+            padding: 16px 24px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            font-size: 0.95rem;
+            font-weight: 600;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .cta-btn {
+            background: var(--secondary-color);
+            color: var(--white);
+            padding: 16px 36px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: inline-block;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .cta-btn:hover {
+            background: #b45309;
+            transform: translateY(-2px);
+        }
+
+        /* Section Global */
+        section {
+            padding: 70px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-color);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.05rem;
+        }
+
+        /* Condition Grid */
+        .condition-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .condition-card {
+            background: var(--white);
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .condition-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+        }
+
+        .condition-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Protocol 6-Ways Section */
+        .protocol-container {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--border-color);
+        }
+
+        .protocol-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .protocol-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            background: var(--primary-color);
+            color: var(--white);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .protocol-content h4 {
+            font-size: 1.05rem;
+            margin-bottom: 4px;
+            color: var(--text-dark);
+        }
+
+        .protocol-content p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Instructor Section */
+        .instructor-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .instructor-badge {
+            background: #e6f4f1;
+            color: var(--primary-color);
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+
+        .instructor-info h3 {
+            font-size: 1.3rem;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .instructor-info h4 {
+            font-size: 0.95rem;
+            color: var(--secondary-color);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .instructor-info p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        /* Schedule Box */
+        .schedule-box {
+            background: #f1f5f9;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .schedule-box ul {
+            list-style: none;
+        }
+
+        .schedule-box li {
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.95rem;
+        }
+
+        .schedule-box li:last-child {
+            border-bottom: none;
+        }
+
+        /* Checkout Box */
+        .checkout-card {
+            background: var(--white);
+            border: 2px solid var(--primary-color);
+            border-radius: 16px;
+            padding: 40px;
+            text-align: center;
+            max-width: 650px;
+            margin: 0 auto;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+        }
+
+        .checkout-card h3 {
+            font-size: 1.8rem;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+        }
+
+        .razorpay-container {
+            margin-top: 24px;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Ecosystem / Backing Footer */
+        .ecosystem {
+            background: #e2e8f0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .ecosystem-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 40px 20px 20px;
+            font-size: 0.85rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 20px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-right: 16px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            color: #94a3b8;
+        }
+
+        /* Responsive Mobile Styling */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            nav a {
+                margin-left: 0;
+            }
+            .hero h1 {
+                font-size: 2.1rem;
+            }
+            .protocol-container {
+                padding: 20px;
+            }
+            .instructor-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Announcement Bar -->
+    <div class="top-bar">
+        Shatkona Healing Center • Supported by Tanman Physiotherapy Clinic • Aegis of Somatic Bharat Movement
+    </div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo-container">
+            <a href="https://www.shatvayu.com" class="logo">SHATVAYU</a>
+            <span class="logo-sub">An Initiative of Fasciamax Shatvayu Pvt Ltd</span>
+        </div>
+        <nav>
+            <a href="#about">About</a>
+            <a href="#conditions">Who It's For</a>
+            <a href="#protocol">6-Way Protocol</a>
+            <a href="#instructor">Instructor</a>
+            <a href="#schedule">Schedule</a>
+            <a href="#enroll">Enroll Now</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <span class="badge-line">Shatkona Therapeutic Yoga (STY)</span>
+        <h1>A 6-Dimensional Somatic Movement & Fascial Release System</h1>
+        <p class="subtitle">Designed for continuous, multi-month healing and long-term remission from Fibromyalgia, MPS, and chronic systemic tension.</p>
+        
+        <div class="hero-bullets">
+            <div class="bullet-item">✓ Root-Cause Somatic Care</div>
+            <div class="bullet-item">✓ MSR Fascial Line Protocols</div>
+            <div class="bullet-item">✓ Multi-Month Lifestyle Integration</div>
+        </div>
+
+        <a href="#enroll" class="cta-btn">Join Shatkona Therapeutic Yoga</a>
+    </section>
+
+    <!-- Target Conditions Section -->
+    <section id="conditions">
+        <h2 class="section-title">Reclaim Your Body from Systemic Pain</h2>
+        <p class="section-sub">Chronic pain lives in the nervous system and fascial network. Our program provides targeted down-regulation for:</p>
+        
+        <div class="condition-grid">
+            <div class="condition-card">
+                <h3>Fibromyalgia & MPS</h3>
+                <p>Widespread muscular tightness, pain point sensitivity, and central sensitization management.</p>
+            </div>
+            <div class="condition-card">
+                <h3>Chronic Fatigue & Cramps</h3>
+                <p>Clearing tissue congestion and rebuilding stamina without triggering pain-spasm loops.</p>
+            </div>
+            <div class="condition-card">
+                <h3>Migraines & Tension Headaches</h3>
+                <p>Unwinding myofascial restrictions along the neck, shoulders, and posterior kinetic chain.</p>
+            </div>
+            <div class="condition-card">
+                <h3>IBS & Gut Dysregulation</h3>
+                <p>Calming autonomic dysregulation and pelvic-diaphragmatic chronic tension.</p>
+            </div>
+            <div class="condition-card">
+                <h3>Anxiety & Sleep Disturbance</h3>
+                <p>Somatic nervous system downregulation for deep sleep architecture restoration.</p>
+            </div>
+            <div class="condition-card">
+                <h3>PCOS / PCOD Tension</h3>
+                <p>Addressing stress-mediated pelvic floor tightness and systemic inflammation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6-Way Protocol Section -->
+    <section id="protocol">
+        <h2 class="section-title">The 6 Modalities of Systemic Unwinding</h2>
+        <p class="section-sub">Our daily and weekly sessions combine structured physical release with restorative neural recovery:</p>
+        
+        <div class="protocol-container">
+            <div class="protocol-list">
+                <div class="protocol-item">
+                    <div class="step-num">1</div>
+                    <div class="protocol-content">
+                        <h4>Pranayama & Yogic Stretch</h4>
+                        <p>Downregulates sympathetic arousal and gently mobilizes kinetic connective tissue lines.</p>
+                    </div>
+                </div>
+                <div class="protocol-item">
+                    <div class="step-num">2</div>
+                    <div class="protocol-content">
+                        <h4>Lymphatic Drainage</h4>
+                        <p>Full-body tapping and shaking to clear interstitial fluid congestion and cellular metabolic waste.</p>
+                    </div>
+                </div>
+                <div class="protocol-item">
+                    <div class="step-num">3</div>
+                    <div class="protocol-content">
+                        <h4>Fascia Release (Guided MSR)</h4>
+                        <p>Unlocks deep structural restrictions using Motion Specific Release principles + live doubt clearing.</p>
+                    </div>
+                </div>
+                <div class="protocol-item">
+                    <div class="step-num">4</div>
+                    <div class="protocol-content">
+                        <h4>Progressive Strengthening</h4>
+                        <p>Gradual joint stabilization and functional muscle building without causing muscle guarding.</p>
+                    </div>
+                </div>
+                <div class="protocol-item">
+                    <div class="step-num">5</div>
+                    <div class="protocol-content">
+                        <h4>Chakra Balance & Shielding</h4>
+                        <p>Clears subtle energetic centers and builds healthy emotional stress boundaries.</p>
+                    </div>
+                </div>
+                <div class="protocol-item">
+                    <div class="step-num">6</div>
+                    <div class="protocol-content">
+                        <h4>Yoga Nidra (Neural Reset)</h4>
+                        <p>Deep neuroplasticity relaxation to unwind transgenerational stress and cellular memory.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructor Section -->
+    <section id="instructor">
+        <h2 class="section-title">Led by Clinical & Yoga Expertise</h2>
+        <p class="section-sub">Combining physical therapy pathology knowledge with advanced yoga alliance training.</p>
+        <div class="instructor-card">
+            <div class="instructor-badge">PT</div>
+            <div class="instructor-info">
+                <h3>Lead Somatic Instructor</h3>
+                <h4>Physiotherapist & RYT 500 (Yoga Alliance - Arogya Yogshala)</h4>
+                <p>Specializing in Motion Specific Release (MSR) fascial protocols, central sensitization downregulation, and multi-dimensional somatic rehabilitation for Fibromyalgia and MPS patients.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Schedule Section -->
+    <section id="schedule">
+        <h2 class="section-title">Weekly Practice Architecture</h2>
+        <p class="section-sub">A structured, non-exhausting rhythm designed for multi-month sustainability:</p>
+
+        <div class="schedule-box">
+            <ul>
+                <li><strong>Daily Core (6 Days/Week):</strong> Pranayama, Yogic Stretching, Lymphatic Tapping, & Graded Strengthening.</li>
+                <li><strong>Fascia Release (Twice/Week):</strong> Guided MSR self-release sessions with built-in 72-hour recovery gaps.</li>
+                <li><strong>Mid-Week Alignment:</strong> Chakra Balance & Empathic Shielding session.</li>
+                <li><strong>Weekend Restorative:</strong> Guided Yoga Nidra for neural rewiring and transgenerational reset.</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Enrollment / Razorpay Payment Section -->
+    <section id="enroll">
+        <div class="checkout-card">
+            <h3>Enroll in Shatkona Therapeutic Yoga</h3>
+            <p class="section-sub" style="margin-bottom:16px;">Access live weekly classes, guided practice libraries, and community support via the ShatkonaLife App.</p>
+            
+            <!-- Live Razorpay Payment Button -->
+            <div class="razorpay-container">
+                <form>
+                    <script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_TupRE68KWVjwRw" async> </script> 
+                </form>
+            </div>
+
+            <p style="font-size:0.8rem; color: var(--text-muted); margin-top: 20px;">
+                100% Secure Transaction powered by <strong>Razorpay</strong> under <strong>Fasciamax Shatvayu Pvt Ltd</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- Institutional Ecosystem -->
+    <div class="ecosystem">
+        <h4 style="color: var(--primary-color);">DRIVEN BY CLINICAL & SOMATIC LEADERSHIP</h4>
+        <div class="ecosystem-grid">
+            <div><strong>Shatkona Healing Center</strong><br><span style="font-weight:400; color:var(--text-muted)">Initiative Lead</span></div>
+            <div><strong>Tanman Physiotherapy Clinic</strong><br><span style="font-weight:400; color:var(--text-muted)">Clinical Partner (MSR Protocol)</span></div>
+            <div><strong>Somatic Bharat Movement</strong><br><span style="font-weight:400; color:var(--text-muted)">Under the Aegis Of</span></div>
+            <div><strong>Fasciamax Shatvayu Pvt Ltd</strong><br><span style="font-weight:400; color:var(--text-muted)">Corporate Operations & App</span></div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div>
+                <p><strong>Fasciamax Shatvayu Pvt Ltd</strong></p>
+                <p>Official Digital & Operations Hub for Shatkona Therapeutic Yoga</p>
+                <p>Email: support@shatvayu.com</p>
+            </div>
+            <div class="footer-links">
+                <a href="#">Terms & Conditions</a>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Refund Policy</a>
+                <a href="#">Contact Us</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Fasciamax Shatvayu Pvt Ltd. All Rights Reserved.
+        </div>
+    </footer>
+
+</body>
+</html>
